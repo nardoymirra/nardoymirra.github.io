@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienda de perfumes</title>
+<meta name="description" content="Catálogo de perfumes. Elegí el tuyo, armá tu pedido y envialo por WhatsApp.">
+<meta name="theme-color" content="#4a0f2e">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="portada">
+  <nav class="barra">
+    <a class="marca" href="#inicio" data-tienda="nombre">Perfumes</a>
+    <a class="enlace" href="#comprar">Cómo comprar</a>
+    <button class="ver-pedido" type="button" data-abrir-pedido>Pedido <span class="contador" data-cantidad>0</span></button>
+  </nav>
+  <div class="portada-cuerpo" id="inicio">
+    <div class="portada-texto">
+      <h1>Elegí tu perfume y pedilo por WhatsApp</h1>
+      <p data-tienda="bajada"></p>
+      <a class="boton" href="#catalogo">Ver perfumes</a>
+    </div>
+    <div class="portada-frascos" id="portada-frascos" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main>
+  <section class="banda" id="catalogo">
+    <div class="titulo-fila">
+      <h2>Perfumes</h2>
+      <p class="aviso" id="aviso-demo" hidden>Catálogo de ejemplo: los nombres, precios y fotos se cambian por los reales.</p>
+    </div>
+    <div class="filtros">
+      <input id="buscar" type="search" placeholder="Buscar por nombre o aroma" aria-label="Buscar por nombre o aroma">
+      <div class="chips" id="generos" role="group" aria-label="Para quién"></div>
+      <select id="familia" aria-label="Tipo de aroma"></select>
+    </div>
+    <p class="resultado" id="resultado" role="status"></p>
+    <div class="grilla" id="grilla"></div>
+    <noscript>Para ver el catálogo activá JavaScript en tu navegador.</noscript>
+  </section>
+
+  <section class="banda comprar" id="comprar">
+    <h2>Cómo comprar</h2>
+    <ol>
+      <li><h3>Elegí</h3><p>Tocá un perfume para ver a qué huele, los tamaños y el precio.</p></li>
+      <li><h3>Armá tu pedido</h3><p>Sumá los que quieras. El total se calcula solo y queda guardado en tu celular.</p></li>
+      <li><h3>Envialo por WhatsApp</h3><p>El mensaje sale escrito. Coordinamos la entrega y el pago por el chat.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="pie">
+  <p class="marca" data-tienda="nombre">Perfumes</p>
+  <p data-tienda="zona"></p>
+  <p class="pie-enlaces" id="contacto"></p>
+</footer>
+
+<button class="barra-pedido" id="barra-pedido" type="button" data-abrir-pedido hidden>
+  <span>Ver pedido (<span data-cantidad>0</span>)</span><strong data-total></strong>
+</button>
+
+<dialog class="hoja" id="ficha" aria-labelledby="ficha-nombre"><div id="ficha-cuerpo"></div></dialog>
+
+<dialog class="hoja" id="pedido" aria-labelledby="pedido-titulo">
+  <div class="hoja-cabeza">
+    <h2 id="pedido-titulo">Tu pedido</h2>
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+  </div>
+  <div id="pedido-vacio" class="vacio">
+    <p>Todavía no agregaste ningún perfume.</p>
+    <button class="boton" type="button" data-cerrar>Ver perfumes</button>
+  </div>
+  <form id="pedido-form" novalidate>
+    <ul class="lineas" id="lineas"></ul>
+    <p class="total"><span>Total</span><strong data-total></strong></p>
+    <label for="cliente">Tu nombre</label>
+    <input id="cliente" autocomplete="name" aria-describedby="error-cliente">
+    <p class="error" id="error-cliente" role="alert"></p>
+    <fieldset><legend>Entrega</legend><div class="opciones" id="entregas"></div></fieldset>
+    <div id="zona-envio" hidden>
+      <label for="direccion">Barrio o dirección</label>
+      <input id="direccion" autocomplete="street-address" aria-describedby="error-direccion">
+      <p class="error" id="error-direccion" role="alert"></p>
+    </div>
+    <fieldset><legend>Pago</legend><div class="opciones" id="pagos"></div></fieldset>
+    <button class="boton whatsapp" type="submit">Enviar pedido por WhatsApp</button>
+  </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/productos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
