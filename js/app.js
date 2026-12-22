@@ -25,10 +25,10 @@
       <defs>
         <clipPath id="${id}c"><path d="${f.cuerpo}"/></clipPath>
         <linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".72"/><stop offset="1" stop-color="${c}"/></linearGradient>
-        <linearGradient id="${id}t"><stop stop-color="#8d3a62"/><stop offset=".3" stop-color="#b9668c"/><stop offset=".55" stop-color="#5a1738"/><stop offset="1" stop-color="#360a21"/></linearGradient>
+        <linearGradient id="${id}t"><stop stop-color="#7d2a3c"/><stop offset=".3" stop-color="#a9546a"/><stop offset=".55" stop-color="#4a0d1c"/><stop offset="1" stop-color="#2e0711"/></linearGradient>
       </defs>
-      <ellipse cx="112" cy="219" rx="78" ry="9" fill="#2a0a1b" opacity=".22"/>
-      <rect x="86" y="${y + h - 2}" width="28" height="${90 - y - h + 4}" fill="#d9a9b9"/>
+      <ellipse cx="112" cy="219" rx="78" ry="9" fill="#2b0a12" opacity=".22"/>
+      <rect x="86" y="${y + h - 2}" width="28" height="${90 - y - h + 4}" fill="#d8bfae"/>
       <path d="M86 ${y + h + 6}h28" stroke="#fff" stroke-width="2" opacity=".6"/>
       <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#${id}t)"/>
       <path d="${f.cuerpo}" fill="#fff" opacity=".9"/>
@@ -36,12 +36,12 @@
         <rect y="${f.nivel}" width="200" height="120" fill="url(#${id}l)"/>
         <ellipse cx="100" cy="${f.nivel}" rx="76" ry="4" fill="#fff" opacity=".45"/>
         <path d="M100 84v110" stroke="#fff" stroke-width="2" opacity=".5"/>
-        <path d="M200 70v160H122q26-70 14-160Z" fill="#2a0a1b" opacity=".13"/>
+        <path d="M200 70v160H122q26-70 14-160Z" fill="#2b0a12" opacity=".13"/>
         <path d="${f.cuerpo}" fill="none" stroke="#fff" stroke-width="11" opacity=".5"/>
       </g>
-      <path d="${f.cuerpo}" fill="none" stroke="#2a0a1b" stroke-width="1.2" opacity=".28"/>
+      <path d="${f.cuerpo}" fill="none" stroke="#2b0a12" stroke-width="1.2" opacity=".28"/>
       <rect x="74" y="${f.y - 19}" width="52" height="38" rx="2" fill="#fff"/>
-      <path d="M84 ${f.y - 5}h32M90 ${f.y + 5}h20" stroke="#4a0f2e" stroke-width="3"/>
+      <path d="M84 ${f.y - 5}h32M90 ${f.y + 5}h20" stroke="#4a0d1c" stroke-width="3"/>
     </svg>`;
   };
 
@@ -52,7 +52,7 @@
   /* ---------- Datos de la tienda ---------- */
 
   $$("[data-tienda]").forEach((el) => { el.textContent = TIENDA[el.dataset.tienda] || ""; });
-  document.title = TIENDA.nombre;
+  document.title = `${TIENDA.nombre} ${TIENDA.rubro}`;
   $("#aviso-demo").hidden = !TIENDA.demo;
   $("#portada-frascos").innerHTML = PRODUCTOS.slice(0, 3).map(frasco).join("");
   const contacto = [];

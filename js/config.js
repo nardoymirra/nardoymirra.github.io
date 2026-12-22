@@ -1,6 +1,7 @@
 // Datos de la tienda. Es lo primero que hay que completar.
 const TIENDA = {
-  nombre: "Quintana Perfumes",
+  nombre: "Nardo & Mirra",
+  rubro: "Perfumería",
   bajada: "Mirá a qué huele cada uno, elegí el tamaño y mandá tu pedido en un minuto.",
   zona: "Entregas a coordinar por WhatsApp",
 
@@ -9,7 +10,7 @@ const TIENDA = {
   whatsapp: "",
 
   // Usuario de Instagram sin @. Vacío = no se muestra.
-  instagram: "",
+  instagram: "nardoymirra_",
 
   // pideDireccion: true hace que el cliente tenga que escribir dónde recibirlo.
   entregas: [
